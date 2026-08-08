@@ -8,7 +8,7 @@ interface registerData {
   name: string;
   email: string;
   password: string;
-  role: "buyer" | "seller";
+  // role: "buyer" | "seller";
 }
 import api from "./api";
 

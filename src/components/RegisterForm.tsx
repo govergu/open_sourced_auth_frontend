@@ -31,16 +31,15 @@ export default function RegisterForm() {
   const [isSent, setIsSent] = useState(false);
   const [apiError, setApiError] = useState("");
   const [passwordValue, setPasswordValue] = useState("");
-  const [selectedRole, setSelectedRole] = useState<"buyer" | "seller">("buyer");
+  // const [selectedRole, setSelectedRole] = useState<"buyer" | "seller">("buyer");
 
   const {
     register,
     handleSubmit,
-    setValue,
+    // setValue,
     formState: { errors, isSubmitting },
   } = useForm<RegisterInput>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { role: "buyer" },
   });
 
   const strength = getPasswordStrength(passwordValue);
@@ -48,7 +47,9 @@ export default function RegisterForm() {
   const onSubmit = async (formData: RegisterInput) => {
     setApiError("");
     try {
+      console.log(formData);
       await registerUser(formData);
+
       setIsSent(true);
     } catch (err: any) {
       setApiError(
@@ -173,7 +174,7 @@ export default function RegisterForm() {
           )}
         </div>
 
-        <div className="field">
+        {/* <div className="field">
           <label>I want to</label>
           <div className="role-picker">
             {(["buyer", "seller"] as const).map((role) => (
@@ -233,7 +234,7 @@ export default function RegisterForm() {
           {errors.role && (
             <span className="field-error">{errors.role.message}</span>
           )}
-        </div>
+        </div> */}
 
         <button
           type="submit"
